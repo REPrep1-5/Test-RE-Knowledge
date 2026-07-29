@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ConnieM Private Tutor | RE1 & RE5 Exam Preparation</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --navy:#0B2C6B;--blue:#1A5DAB;--gold:#E8B84B;--light:#EEF3FB;
+    --text:#1a1a2e;--muted:#555;--white:#fff;--border:#d0d8e8;
+    --green:#1B6B3A;--success:#e8f5e9;
+  }
+  body{font-family:'Segoe UI',Arial,sans-serif;color:var(--text);background:#f7f9fc;line-height:1.6;}
+  a{color:var(--blue);text-decoration:none;}
+
+  /* NAV */
+  nav{background:var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;}
+  .nav-logo{display:flex;align-items:center;gap:10px;padding:14px 0;}
+  .nav-logo-circle{width:42px;height:42px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--navy);}
+  .nav-logo-text{color:#fff;font-size:15px;font-weight:600;line-height:1.2;}
+  .nav-logo-text span{color:var(--gold);font-size:11px;font-weight:400;display:block;}
+  .nav-links{display:flex;gap:4px;}
+  .nav-links a{color:rgba(255,255,255,0.85);padding:8px 13px;border-radius:6px;font-size:13.5px;transition:all .2s;}
+  .nav-links a:hover{background:rgba(255,255,255,0.12);color:#fff;}
+  .nav-enroll{background:var(--gold)!important;color:var(--navy)!important;font-weight:700!important;}
+  .nav-enroll:hover{background:#d4a43a!important;}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#1A3A7A 60%,#1A5DAB 100%);color:#fff;padding:80px 1.5rem 70px;text-align:center;}
+  .hero-badge{display:inline-block;background:rgba(232,184,75,0.18);border:1px solid var(--gold);color:var(--gold);padding:5px 16px;border-radius:20px;font-size:12.5px;font-weight:600;margin-bottom:22px;letter-spacing:.5px;}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:16px;}
+  .hero h1 span{color:var(--gold);}
+  .hero p{font-size:1.1rem;color:rgba(255,255,255,0.82);max-width:620px;margin:0 auto 32px;}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:8px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all .2s;}
+  .btn-primary:hover{background:#d4a43a;transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.5);padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;transition:all .2s;}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+  .hero-stats{display:flex;gap:40px;justify-content:center;margin-top:48px;flex-wrap:wrap;}
+  .hero-stat{text-align:center;}
+  .hero-stat .num{font-size:2rem;font-weight:700;color:var(--gold);}
+  .hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;}
+
+  /* SECTIONS */
+  section{padding:72px 1.5rem;}
+  .container{max-width:1100px;margin:0 auto;}
+  .section-label{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+  .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--navy);margin-bottom:12px;}
+  .section-sub{font-size:1rem;color:var(--muted);max-width:580px;}
+  .bg-light{background:#fff;}
+  .bg-navy{background:var(--navy);}
+
+  /* EXAM CARDS */
+  .exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px;}
+  .exam-card{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .exam-card-header{padding:24px 24px 16px;border-bottom:3px solid;}
+  .re1 .exam-card-header{border-color:var(--navy);}
+  .re5 .exam-card-header{border-color:var(--gold);}
+  .exam-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px;}
+  .re1 .exam-badge{background:var(--navy);color:#fff;}
+  .re5 .exam-badge{background:var(--gold);color:var(--navy);}
+  .exam-card h3{font-size:1.25rem;font-weight:700;color:var(--navy);}
+  .exam-card p{font-size:13.5px;color:var(--muted);margin-top:6px;}
+  .exam-card-body{padding:20px 24px;}
+  .exam-meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+  .meta-pill{background:var(--light);color:var(--navy);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+  .topic-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .topic-list li{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;}
+  .topic-list li::before{content:"✓";color:var(--blue);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+  /* MATERIALS */
+  .materials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px;}
+  .material-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px 20px;text-align:center;transition:box-shadow .2s;}
+  .material-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.1);}
+  .mat-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;}
+  .mat-blue{background:var(--light);}
+  .mat-gold{background:#FEF6E4;}
+  .mat-green{background:#E8F5E9;}
+  .material-card h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .material-card p{font-size:12.5px;color:var(--muted);}
+  .lock-notice{display:inline-flex;align-items:center;gap:5px;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:600;margin-top:10px;}
+
+  /* TIPS */
+  .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:36px;}
+  .tip-card{background:#fff;border-radius:10px;border:1px solid var(--border);padding:18px 20px;display:flex;gap:14px;align-items:flex-start;}
+  .tip-num{min-width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+  .tip-card h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .tip-card p{font-size:12.5px;color:var(--muted);}
+
+  /* ACCORDION / STUDY */
+  .study-tabs{display:flex;gap:0;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:28px;width:fit-content;}
+  .stab{padding:10px 22px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;background:#fff;color:var(--muted);transition:all .2s;}
+  .stab.active{background:var(--navy);color:#fff;}
+  .study-content{display:none;}
+  .study-content.active{display:block;}
+  .accordion{border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+  .acc-item{border-bottom:1px solid var(--border);}
+  .acc-item:last-child{border-bottom:none;}
+  .acc-header{padding:14px 18px;background:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--navy);transition:background .15s;}
+  .acc-header:hover{background:var(--light);}
+  .acc-arrow{font-size:18px;color:var(--blue);transition:transform .25s;line-height:1;}
+  .acc-body{display:none;padding:14px 18px 18px;background:#fafcff;border-top:1px solid var(--light);}
+  .acc-body p{font-size:13px;color:var(--muted);line-height:1.7;}
+  .acc-body ul{margin-top:8px;padding-left:18px;}
+  .acc-body ul li{font-size:13px;color:var(--muted);margin-bottom:4px;}
+
+  /* MOCK EXAM */
+  .mock-lock{background:linear-gradient(135deg,#EEF3FB,#fff);border:2px dashed var(--border);border-radius:12px;padding:48px 24px;text-align:center;margin-top:28px;}
+  .lock-icon{font-size:48px;margin-bottom:16px;}
+  .mock-lock h3{font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+  .mock-lock p{color:var(--muted);font-size:14px;max-width:420px;margin:0 auto 20px;}
+
+  /* MOCK EXAM QUESTIONS */
+  .mock-exam-container{display:none;}
+  .mock-exam-container.unlocked{display:block;}
+  .question-card{background:#fff;border-radius:10px;border:1px solid var(--border);padding:18px 20px;margin-bottom:14px;}
+  .q-num{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  .q-text{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:12px;}
+  .option-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 14px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:13px;color:var(--text);margin-bottom:7px;transition:all .15s;}
+  .option-btn:hover{background:var(--light);border-color:var(--blue);}
+  .option-btn.correct{background:#e8f5e9;border-color:#4caf50;color:#1B5E20;}
+  .option-btn.wrong{background:#ffebee;border-color:#ef9a9a;color:#B71C1C;}
+  .option-ltr{width:24px;height:24px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;}
+  .exam-score{background:linear-gradient(135deg,var(--navy),#1A5DAB);color:#fff;border-radius:10px;padding:24px;text-align:center;margin-top:20px;display:none;}
+  .exam-score h3{font-size:1.5rem;font-weight:700;margin-bottom:6px;}
+  .exam-score p{font-size:14px;opacity:.85;}
+  .progress-bar{background:rgba(255,255,255,0.2);border-radius:20px;height:8px;margin-top:12px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .6s ease;}
+
+  /* ENROLLMENT */
+  #enrollment{background:var(--navy);}
+  .enroll-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  @media(max-width:700px){.enroll-grid{grid-template-columns:1fr;gap:32px;}}
+  .enroll-info h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:14px;}
+  .enroll-info p{color:rgba(255,255,255,0.75);font-size:14px;line-height:1.7;margin-bottom:20px;}
+  .enroll-benefit{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .enroll-benefit span{font-size:13.5px;color:rgba(255,255,255,0.85);}
+  .enroll-benefit .check{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--navy);font-weight:700;flex-shrink:0;}
+  .enroll-form-card{background:#fff;border-radius:16px;padding:32px;}
+  .form-title{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+  .form-sub{font-size:12.5px;color:var(--muted);margin-bottom:22px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:500px){.form-row{grid-template-columns:1fr;}}
+  .form-group{margin-bottom:14px;}
+  .form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:5px;}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:7px;font-size:13.5px;color:var(--text);background:#fff;outline:none;transition:border .15s;}
+  .form-group input:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,93,171,0.1);}
+  .form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%23555' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+  .btn-enroll{width:100%;background:var(--navy);color:#fff;padding:13px;border-radius:8px;font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .2s;margin-top:4px;}
+  .btn-enroll:hover{background:var(--blue);}
+  .enroll-success{display:none;text-align:center;padding:20px 0;}
+  .success-icon{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;}
+  .enroll-success h3{font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:8px;}
+  .enroll-success p{font-size:13px;color:var(--muted);}
+  .pending-badge{display:inline-flex;align-items:center;gap:6px;background:#fff8e1;color:#856404;border:1px solid #ffc107;padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:600;margin-top:14px;}
+
+  /* FOOTER */
+  footer{background:#060e1f;color:rgba(255,255,255,0.6);padding:40px 1.5rem 20px;text-align:center;}
+  .footer-logo{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:6px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:16px 0;font-size:13px;}
+  .footer-links a{color:rgba(255,255,255,0.55);transition:color .15s;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-divider{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;}
+  .footer-copy{font-size:12px;}
+
+  /* MISC */
+  .badge-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);padding:6px 14px;border-radius:20px;font-size:12px;}
+  @media(max-width:700px){
+    .nav-links{display:none;}
+    .hero{padding:60px 1.2rem 50px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-circle">CM</div>
+      <div class="nav-logo-text">ConnieM Private Tutor<span>RE1 &amp; RE5 Exam Preparation</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#exams">Exams</a>
+      <a href="#materials">Materials</a>
+      <a href="#tips">Exam Tips</a>
+      <a href="#study">Study Guide</a>
+      <a href="#mock">Mock Exams</a>
+      <a href="#enrollment" class="nav-enroll">Enroll Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎓 South Africa's Trusted RE Exam Tutor</div>
+  <h1>Pass Your <span>RE1 &amp; RE5</span><br/>Exam With Confidence</h1>
+  <p>Professional private tutoring for FAIS Regulatory Examinations. Expert-curated study materials, mock exams, and personalised guidance — all in one place.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollTo('enrollment')">Enroll Today</button>
+    <button class="btn-outline" onclick="scrollTo('exams')">Learn More</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">RE1</div><div class="lbl">Key Individuals &amp; FSPs</div></div>
+    <div class="hero-stat"><div class="num">RE5</div><div class="lbl">Representatives</div></div>
+    <div class="hero-stat"><div class="num">65%</div><div class="lbl">Pass Mark</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="lbl">Mock Exams Per Course</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="bg-light">
+  <div class="container">
+    <div class="section-label">About ConnieM</div>
+    <div class="section-title">Your Dedicated RE Exam Coach</div>
+    <p style="color:var(--muted);max-width:680px;font-size:15px;margin-bottom:24px;line-height:1.8;">
+      Welcome! I'm ConnieM, a private tutor specialising exclusively in FSCA Regulatory Examinations (RE1 and RE5). My approach combines deep knowledge of the FAIS Act, General Code of Conduct, FICA, and related legislation with practical, exam-focused coaching techniques. Whether you're sitting the RE5 as a new representative or tackling the RE1 as a Key Individual, I'll guide you step by step from legislation to pass.
+    </p>
+    <div class="badge-row" style="--c:rgba(11,44,107,0.07);">
+      <span style="background:var(--light);color:var(--navy);padding:7px 15px;border-radius:20px;font-size:13px;font-weight:600;">📘 FAIS Act Expert</span>
+      <span style="background:var(--light);color:var(--navy);padding:7px 15px;border-radius:20px;font-size:13px;font-weight:600;">📋 Structured Study Guides</span>
+      <span style="background:var(--light);color:var(--navy);padding:7px 15px;border-radius:20px;font-size:13px;font-weight:600;">📝 Practice Mock Exams</span>
+      <span style="background:var(--light);color:var(--navy);padding:7px 15px;border-radius:20px;font-size:13px;font-weight:600;">🔒 Enrolment-Gated Access</span>
+      <span style="background:var(--light);color:var(--navy);padding:7px 15px;border-radius:20px;font-size:13px;font-weight:600;">📍 Pretoria Based | Online Available</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMS -->
+<section id="exams">
+  <div class="container">
+    <div class="section-label">The Exams</div>
+    <div class="section-title">RE1 &amp; RE5 — What You Need to Know</div>
+    <p class="section-sub">Both exams are FSCA-mandated, closed-book, multiple-choice assessments for the financial services industry under the FAIS Act.</p>
+    <div class="exam-grid">
+      <!-- RE1 -->
+      <div class="exam-card re1">
+        <div class="exam-card-header">
+          <div class="exam-badge">RE 1</div>
+          <h3>Key Individuals &amp; FSPs</h3>
+          <p>For all FSPs, Key Individuals, and Compliance Officers in Categories I, II, IIA, III and IV.</p>
+        </div>
+        <div class="exam-card-body">
+          <div class="exam-meta">
+            <span class="meta-pill">80 Questions</span>
+            <span class="meta-pill">2 Hours</span>
+            <span class="meta-pill">65% to Pass</span>
+          </div>
+          <ul class="topic-list">
+            <li>FAIS Act as a regulatory framework</li>
+            <li>Fit and proper requirements (BN 194 of 2017)</li>
+            <li>Licensing of FSPs (Categories I–IV)</li>
+            <li>Role and responsibilities of Key Individuals</li>
+            <li>Managing representatives &amp; supervision</li>
+            <li>General Code of Conduct</li>
+            <li>Financial Intelligence Centre Act (FICA)</li>
+            <li>Treating Customers Fairly (TCF) &amp; Twin Peaks</li>
+            <li>Complaints, Ombud &amp; dispute resolution</li>
+            <li>Record keeping &amp; reporting</li>
+            <li>Compliance function &amp; officers</li>
+            <li>Debarment of representatives</li>
+          </ul>
+        </div>
+      </div>
+      <!-- RE5 -->
+      <div class="exam-card re5">
+        <div class="exam-card-header">
+          <div class="exam-badge">RE 5</div>
+          <h3>Representatives</h3>
+          <p>For all representatives in categories of FSPs that offer financial services to clients.</p>
+        </div>
+        <div class="exam-card-body">
+          <div class="exam-meta">
+            <span class="meta-pill">50 Questions</span>
+            <span class="meta-pill">90 Minutes</span>
+            <span class="meta-pill">65% to Pass</span>
+          </div>
+          <ul class="topic-list">
+            <li>FAIS Act as a regulatory framework</li>
+            <li>Fit and proper requirements for representatives</li>
+            <li>Operating as a representative under FAIS</li>
+            <li>The General Code of Conduct</li>
+            <li>Disclosure obligations to clients</li>
+            <li>Financial products and financial advice</li>
+            <li>The FIC Act (FICA) obligations</li>
+            <li>Dealing with complaints (FAIS Ombud)</li>
+          </ul>
+          <div style="margin-top:16px;padding:12px;background:#FEF6E4;border-radius:8px;font-size:12.5px;color:#7a5c00;">
+            <strong>Note:</strong> Key Individuals who provide advice are exempt from RE5. Sole proprietors must pass both RE1 and RE5.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div style="margin-top:32px;background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;">
+      <div style="background:var(--navy);padding:14px 20px;">
+        <span style="color:#fff;font-weight:700;font-size:14px;">RE1 vs RE5 — Quick Comparison</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:var(--light);">
+              <th style="padding:10px 16px;text-align:left;color:var(--navy);font-weight:700;">Feature</th>
+              <th style="padding:10px 16px;text-align:center;color:var(--navy);font-weight:700;">RE 1</th>
+              <th style="padding:10px 16px;text-align:center;color:var(--navy);font-weight:700;">RE 5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:9px 16px;color:var(--muted);">Who must write</td><td style="padding:9px 16px;text-align:center;color:var(--navy);font-weight:600;">Key Individuals &amp; FSPs</td><td style="padding:9px 16px;text-align:center;color:var(--navy);font-weight:600;">Representatives</td></tr>
+            <tr style="border-top:1px solid var(--border);background:#fafcff;"><td style="padding:9px 16px;color:var(--muted);">Number of questions</td><td style="padding:9px 16px;text-align:center;">80</td><td style="padding:9px 16px;text-align:center;">50</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:9px 16px;color:var(--muted);">Time allowed</td><td style="padding:9px 16px;text-align:center;">2 hours</td><td style="padding:9px 16px;text-align:center;">90 minutes</td></tr>
+            <tr style="border-top:1px solid var(--border);background:#fafcff;"><td style="padding:9px 16px;color:var(--muted);">Pass mark</td><td style="padding:9px 16px;text-align:center;">65%</td><td style="padding:9px 16px;text-align:center;">65%</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:9px 16px;color:var(--muted);">Number of topics tested</td><td style="padding:9px 16px;text-align:center;">16 tasks</td><td style="padding:9px 16px;text-align:center;">8 tasks</td></tr>
+            <tr style="border-top:1px solid var(--border);background:#fafcff;"><td style="padding:9px 16px;color:var(--muted);">Exam format</td><td style="padding:9px 16px;text-align:center;">Closed-book MCQ</td><td style="padding:9px 16px;text-align:center;">Closed-book MCQ</td></tr>
+            <tr style="border-top:1px solid var(--border);"><td style="padding:9px 16px;color:var(--muted);">Exam body</td><td style="padding:9px 16px;text-align:center;">FSCA / Moonstone</td><td style="padding:9px 16px;text-align:center;">FSCA / Moonstone</td></tr>
+            <tr style="border-top:1px solid var(--border);background:#fafcff;"><td style="padding:9px 16px;color:var(--muted);">Negative marking</td><td style="padding:9px 16px;text-align:center;">No</td><td style="padding:9px 16px;text-align:center;">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY MATERIALS -->
+<section id="materials" class="bg-light">
+  <div class="container">
+    <div class="section-label">Study Materials</div>
+    <div class="section-title">Everything You Need to Pass</div>
+    <p class="section-sub">All materials are carefully aligned to the FSCA qualifying criteria and kept up to date with the latest Board Notices.</p>
+    <div class="materials-grid">
+      <div class="material-card">
+        <div class="mat-icon mat-blue">📘</div>
+        <h4>Comprehensive Study Guides</h4>
+        <p>Full topic-by-topic study guides for both RE1 and RE5, covering all qualifying criteria with clear explanations and examples.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+      <div class="material-card">
+        <div class="mat-icon mat-gold">📝</div>
+        <h4>4 Mock Exams per Course</h4>
+        <p>Timed mock examinations with 80 questions (RE1) and 50 questions (RE5), with full answer keys and explanations.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+      <div class="material-card">
+        <div class="mat-icon mat-green">📋</div>
+        <h4>Topic Practice Questions</h4>
+        <p>10 practice questions per topic across all RE1 and RE5 topics, so you can test your understanding section by section.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+      <div class="material-card">
+        <div class="mat-icon mat-blue">🗂️</div>
+        <h4>Legislation Summaries</h4>
+        <p>Concise plain-language summaries of the FAIS Act, General Code of Conduct, FICA, TCF, and Twin Peaks legislation.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+      <div class="material-card">
+        <div class="mat-icon mat-gold">📊</div>
+        <h4>Key Definitions Flashcards</h4>
+        <p>All critical FAIS Act definitions, timeframes, and requirements formatted as study flashcards for quick revision.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+      <div class="material-card">
+        <div class="mat-icon mat-green">⏱️</div>
+        <h4>Exam Technique Coaching</h4>
+        <p>Personal guidance on how to approach MCQ exams, handle scenario-based questions, and manage your time effectively.</p>
+        <div class="lock-notice">🔒 Unlocks after enrolment</div>
+      </div>
+    </div>
+    <div style="margin-top:28px;background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:12px;">
+      <span style="font-size:22px;">⚠️</span>
+      <p style="font-size:13.5px;color:#664d03;margin:0;"><strong>Please note:</strong> Study guides, mock exams, and all premium materials are locked and will only be made accessible once your enrolment has been reviewed and approved by ConnieM. This ensures personalised attention for every student.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <div class="section-label">Exam Preparation</div>
+    <div class="section-title">10 Tips for Passing Your RE Exam</div>
+    <p class="section-sub">These tips are based on what actually works for RE1 and RE5 candidates.</p>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-num">1</div><div><h4>Start at least 3 months early</h4><p>The FSCA recommends a minimum of 3 months' preparation. Short-term memory can't hold the volume of legislation needed — long-term retention requires regular, spaced study sessions.</p></div></div>
+      <div class="tip-card"><div class="tip-num">2</div><div><h4>Study the actual legislation</h4><p>Questions are set directly from the FAIS Act, General Code of Conduct, Board Notice 194 of 2017, and FICA. Don't skip the legislation — study guides explain it, but the law is the source.</p></div></div>
+      <div class="tip-card"><div class="tip-num">3</div><div><h4>Cover every topic — no skipping</h4><p>The exam tests all tasks and qualifying criteria. Even a topic that seems irrelevant to your current role may appear in the exam. Every task has at least one question.</p></div></div>
+      <div class="tip-card"><div class="tip-num">4</div><div><h4>Master key timeframes and numbers</h4><p>Many questions test specific timeframes: 15 days (FSCA notifications), 5 years (records), 2 business days (FICA CTR), R49 999 (cash threshold), R800 000 (Ombud max). Learn these precisely.</p></div></div>
+      <div class="tip-card"><div class="tip-num">5</div><div><h4>Practice with mock exams</h4><p>MCQ exams require technique, not just knowledge. Timed practice trains your brain to work under pressure and exposes weak areas before the real exam.</p></div></div>
+      <div class="tip-card"><div class="tip-num">6</div><div><h4>Read every question carefully</h4><p>Watch for negative questions ("which of the following is NOT…"), Roman numeral questions (multiple correct answers), and "most/best/least" formats — these are common exam traps.</p></div></div>
+      <div class="tip-card"><div class="tip-num">7</div><div><h4>Don't leave any answer blank</h4><p>There is NO negative marking. An unanswered question is a guaranteed zero. Guess if you must — you have a 25% chance of getting it right. Always answer every question.</p></div></div>
+      <div class="tip-card"><div class="tip-num">8</div><div><h4>Learn to eliminate wrong options</h4><p>Usually at least one or two options are clearly wrong. Eliminating these improves your odds from 25% to 50% on questions you're unsure about. Read all four options before choosing.</p></div></div>
+      <div class="tip-card"><div class="tip-num">9</div><div><h4>Study FICA and TCF thoroughly</h4><p>FICA and TCF are high-frequency exam topics that many candidates underestimate. Know the 6 TCF outcomes, CDD requirements, cash threshold (R49 999), STR obligations, and the RMCP.</p></div></div>
+      <div class="tip-card"><div class="tip-num">10</div><div><h4>Use the full exam time</h4><p>Don't rush and submit early. RE1 allows ~1.5 minutes per question. If time allows, go back and review flagged questions. A second reading often reveals an error in your first answer.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY GUIDE (LOCKED) -->
+<section id="study" class="bg-light">
+  <div class="container">
+    <div class="section-label">Study Guide</div>
+    <div class="section-title">Topic-by-Topic Study Content</div>
+    <p class="section-sub">Full study material for RE1 (12 topics) and RE5 (8 topics) — including topic summaries and 10 practice questions per topic.</p>
+
+    <div style="margin-top:28px;">
+      <div class="study-tabs">
+        <button class="stab active" onclick="switchTab('re1-study')">RE 1 – Key Individuals</button>
+        <button class="stab" onclick="switchTab('re5-study')">RE 5 – Representatives</button>
+      </div>
+
+      <!-- RE1 Study -->
+      <div id="re1-study" class="study-content active">
+        <div id="re1-lock" class="mock-lock">
+          <div class="lock-icon">🔒</div>
+          <h3>RE1 Study Guide — Locked</h3>
+          <p>Enrol and get approved to unlock 12 full RE1 topics, each with detailed study notes and 10 exam practice questions.</p>
+          <button class="btn-primary" onclick="scrollTo('enrollment')">Enroll to Unlock</button>
+          <div style="margin-top:20px;">
+            <p style="font-size:13px;color:var(--muted);"><strong>Topics included (RE1):</strong></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center;">
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">1. FAIS Act Framework</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">2. Fit &amp; Proper Requirements</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">3. FSP Licensing</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">4. Key Individual Role</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">5. Managing Representatives</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">6. General Code of Conduct</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">7. FICA</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">8. TCF &amp; Twin Peaks</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">9. Complaints &amp; Ombud</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">10. Record Keeping</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">11. Compliance Function</span>
+              <span style="background:var(--light);color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px;">12. Debarment</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="re1-content" style="display:none;">
+          <div class="accordion" id="re1-accordion"></div>
+        </div>
+      </div>
+
+      <!-- RE5 Study -->
+      <div id="re5-study" class="study-content">
+        <div id="re5-lock" class="mock-lock">
+          <div class="lock-icon">🔒</div>
+          <h3>RE5 Study Guide — Locked</h3>
+          <p>Enrol and get approved to unlock 8 full RE5 topics with study notes and 10 practice questions each.</p>
+          <button class="btn-primary" onclick="scrollTo('enrollment')">Enroll to Unlock</button>
+          <div style="margin-top:20px;">
+            <p style="font-size:13px;color:var(--muted);"><strong>Topics included (RE5):</strong></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center;">
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">1. FAIS Act Framework</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">2. Fit &amp; Proper for Reps</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">3. Operating as a Representative</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">4. General Code of Conduct</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">5. Disclosure Obligations</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">6. Financial Products &amp; Advice</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">7. FICA for Representatives</span>
+              <span style="background:#FEF6E4;color:#7a5c00;padding:4px 12px;border-radius:20px;font-size:12px;">8. Complaints &amp; FAIS Ombud</span>
+            </div>
+          </div>
+        </div>
+        <div id="re5-content" style="display:none;">
+          <div class="accordion" id="re5-accordion"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK EXAMS -->
+<section id="mock">
+  <div class="container">
+    <div class="section-label">Mock Exams</div>
+    <div class="section-title">Practice Under Real Exam Conditions</div>
+    <p class="section-sub">4 mock exams per course, each mirroring the real FSCA exam format with randomised questions and instant scoring.</p>
+
+    <div style="margin-top:28px;">
+      <div class="study-tabs">
+        <button class="stab active" onclick="switchMockTab('re1-mock')">RE 1 Mock Exams</button>
+        <button class="stab" onclick="switchMockTab('re5-mock')">RE 5 Mock Exams</button>
+      </div>
+
+      <div id="re1-mock" class="study-content active">
+        <div id="re1-mock-lock" class="mock-lock">
+          <div class="lock-icon">🔒</div>
+          <h3>RE1 Mock Exams — Locked</h3>
+          <p>Complete your enrolment and gain access to 4 full RE1 mock exams (80 questions each, 2-hour timed format) with immediate scoring and answer keys.</p>
+          <button class="btn-primary" onclick="scrollTo('enrollment')">Enroll to Unlock</button>
+        </div>
+        <div id="re1-mock-content" class="mock-exam-container">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+            <button class="stab active" id="me1-btn" onclick="loadMockExam('re1',1,this)">Mock Exam 1</button>
+            <button class="stab" onclick="loadMockExam('re1',2,this)">Mock Exam 2</button>
+            <button class="stab" onclick="loadMockExam('re1',3,this)">Mock Exam 3</button>
+            <button class="stab" onclick="loadMockExam('re1',4,this)">Mock Exam 4</button>
+          </div>
+          <div id="re1-exam-area"></div>
+        </div>
+      </div>
+
+      <div id="re5-mock" class="study-content">
+        <div id="re5-mock-lock" class="mock-lock">
+          <div class="lock-icon">🔒</div>
+          <h3>RE5 Mock Exams — Locked</h3>
+          <p>Complete your enrolment and gain access to 4 full RE5 mock exams (50 questions each, 90-minute timed format) with immediate scoring and answer keys.</p>
+          <button class="btn-primary" onclick="scrollTo('enrollment')">Enroll to Unlock</button>
+        </div>
+        <div id="re5-mock-content" class="mock-exam-container">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+            <button class="stab active" onclick="loadMockExam('re5',1,this)">Mock Exam 1</button>
+            <button class="stab" onclick="loadMockExam('re5',2,this)">Mock Exam 2</button>
+            <button class="stab" onclick="loadMockExam('re5',3,this)">Mock Exam 3</button>
+            <button class="stab" onclick="loadMockExam('re5',4,this)">Mock Exam 4</button>
+          </div>
+          <div id="re5-exam-area"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLLMENT -->
+<section id="enrollment">
+  <div class="container">
+    <div class="enroll-grid">
+      <div class="enroll-info">
+        <div class="section-label" style="color:var(--gold);">Enroll Now</div>
+        <h2>Start Your RE Exam Journey Today</h2>
+        <p>Submit your enrolment below. ConnieM will personally review your application and approve access to all premium study materials, mock exams, and personalised coaching.</p>
+        <div class="enroll-benefit"><div class="check">✓</div><span>Full study guides for RE1 and/or RE5</span></div>
+        <div class="enroll-benefit"><div class="check">✓</div><span>4 full mock exams per course</span></div>
+        <div class="enroll-benefit"><div class="check">✓</div><span>10 practice questions per topic</span></div>
+        <div class="enroll-benefit"><div class="check">✓</div><span>Personalised tutor feedback</span></div>
+        <div class="enroll-benefit"><div class="check">✓</div><span>Exam tips and technique coaching</span></div>
+        <div class="enroll-benefit"><div class="check">✓</div><span>ConnieM-approved access — not automated</span></div>
+        <div style="margin-top:20px;padding:14px 18px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;">
+          <p style="color:rgba(255,255,255,0.7);font-size:12.5px;margin:0;">📧 After submitting, ConnieM will contact you within 24–48 hours to confirm your enrolment and discuss your preparation plan.</p>
+        </div>
+      </div>
+
+      <div class="enroll-form-card">
+
+        <!-- ── STEP 1: Form (shown by default) ── -->
+        <div id="enroll-form-area">
+          <div class="form-title">Enrolment Application</div>
+          <div class="form-sub">All fields are required. ConnieM will review and contact you within 24–48 hours.</div>
+
+          <!-- Netlify form: data-netlify="true" makes Netlify capture every submission and email you -->
+          <form
+            name="enrolment"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            onsubmit="handleFormSubmit(event)"
+          >
+            <!-- Hidden fields required by Netlify -->
+            <input type="hidden" name="form-name" value="enrolment"/>
+            <p style="display:none;"><label>Don't fill this: <input name="bot-field"/></label></p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name(s) <span style="color:#c62828;">*</span></label>
+                <input type="text" id="fname" name="first-name" placeholder="e.g. Thabo" required/>
+              </div>
+              <div class="form-group">
+                <label for="sname">Surname <span style="color:#c62828;">*</span></label>
+                <input type="text" id="sname" name="surname" placeholder="e.g. Dlamini" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cell">Cellphone Number <span style="color:#c62828;">*</span></label>
+              <input type="tel" id="cell" name="cellphone" placeholder="e.g. 082 123 4567" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span style="color:#c62828;">*</span></label>
+              <input type="email" id="email" name="email" placeholder="e.g. name@email.com" required/>
+            </div>
+            <div class="form-group">
+              <label for="exam">Which exam(s) are you preparing for? <span style="color:#c62828;">*</span></label>
+              <select id="exam" name="exam" required>
+                <option value="">— Please select —</option>
+                <option value="RE 5 – Representative">RE 5 – Representative</option>
+                <option value="RE 1 – Key Individual / FSP">RE 1 – Key Individual / FSP</option>
+                <option value="Both RE 1 and RE 5">Both RE 1 and RE 5</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="examdate">Planned exam date (approximate)</label>
+              <input type="text" id="examdate" name="planned-exam-date" placeholder="e.g. August 2026"/>
+            </div>
+            <div class="form-group">
+              <label for="notes">Additional information (optional)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="e.g. First attempt, working in short-term insurance..." style="resize:vertical;font-family:inherit;"></textarea>
+            </div>
+
+            <div id="form-error" style="display:none;background:#ffebee;border-radius:7px;padding:10px 14px;font-size:13px;color:#c62828;margin-bottom:12px;"></div>
+
+            <button type="submit" class="btn-enroll">Submit Enrolment Application</button>
+            <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px;">🔒 Your details are kept strictly confidential by ConnieM Private Tutor.</p>
+          </form>
+        </div>
+
+        <!-- ── STEP 2: Thank-you screen (shown after submission) ── -->
+        <div class="enroll-success" id="enroll-success">
+          <div class="success-icon">✓</div>
+          <h3>Application Submitted!</h3>
+          <p>Thank you for enrolling with ConnieM Private Tutor. Your application has been received and ConnieM will personally review it.</p>
+          <div class="pending-badge">⏳ Awaiting ConnieM's Approval</div>
+          <p style="margin-top:14px;font-size:12.5px;color:var(--muted);">You will be contacted via email or phone within <strong>24–48 hours</strong> with your confirmation and a personal unlock link to access all study materials.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ConnieM <span>Private Tutor</span></div>
+  <p style="font-size:13px;margin-top:4px;">RE1 &amp; RE5 Regulatory Exam Preparation · Pretoria, Gauteng</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#exams">Exams</a>
+    <a href="#materials">Materials</a>
+    <a href="#tips">Exam Tips</a>
+    <a href="#study">Study Guide</a>
+    <a href="#mock">Mock Exams</a>
+    <a href="#enrollment">Enroll</a>
+  </div>
+  <hr class="footer-divider"/>
+  <p class="footer-copy">© 2025–2026 ConnieM Private Tutor. Study Guide Created by ConnieM | Private Tutor. All rights reserved.<br/>Not affiliated with FSCA or Moonstone. This website is for private tutoring and exam preparation purposes.</p>
+</footer>
+
+<script>
+// ── Utility ─────────────────────────────────────────────────────────────────
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function switchTab(id){
+  document.querySelectorAll('#study .study-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('#study .stab').forEach(e=>e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function switchMockTab(id){
+  document.querySelectorAll('#mock .study-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('#mock .stab').forEach(e=>e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Accordion ────────────────────────────────────────────────────────────────
+function buildAccordion(containerId, topics){
+  const el = document.getElementById(containerId);
+  if(!el)return;
+  el.innerHTML = topics.map((t,i)=>`
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>Topic ${t.num}: ${t.title}</span>
+        <span class="acc-arrow">▾</span>
+      </div>
+      <div class="acc-body">
+        <p>${t.body}</p>
+        ${t.points?`<ul>${t.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+        ${t.questions?`<div style="margin-top:16px;padding:14px;background:#EEF3FB;border-radius:8px;">
+          <p style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">Sample Practice Questions</p>
+          ${t.questions.map((q,qi)=>`
+            <div style="margin-bottom:10px;">
+              <p style="font-size:13px;font-weight:600;color:var(--navy);">Q${qi+1}. ${q.q}</p>
+              ${q.opts.map((o,oi)=>`<p style="font-size:12.5px;color:var(--muted);margin-left:12px;">${['A','B','C','D'][oi]}. ${o}</p>`).join('')}
+              <p style="font-size:12px;color:#1B6B3A;font-weight:700;margin-left:12px;">Answer: ${q.ans}</p>
+            </div>`).join('')}
+        </div>`:''}
+      </div>
+    </div>`).join('');
+}
+function toggleAcc(header){
+  const body=header.nextElementSibling;
+  const arrow=header.querySelector('.acc-arrow');
+  const open=body.style.display==='block';
+  body.style.display=open?'none':'block';
+  arrow.style.transform=open?'':'rotate(180deg)';
+}
+
+// ── RE1 Topics ───────────────────────────────────────────────────────────────
+const re1Topics=[
+  {num:1,title:"The FAIS Act as a Regulatory Framework",body:"The FAIS Act No. 37 of 2002 came into full effect on 30 September 2004. It was enacted to regulate financial advice and intermediary services and to protect consumers. The FSCA (formerly FSB) administers the Act.",points:["Financial Service = advice or intermediary services on financial products","Financial Product = long-term/short-term insurance, CIS, retirement benefits, forex, deposits, health service benefits","Advice = specific recommendation to a client regarding a financial product","Intermediary Service = administrative act between client and product supplier","FSP = licensed entity; KI = natural person managing FSP; Representative = renders services on FSP's behalf"],questions:[{q:"The FAIS Act came into full effect on:",opts:["1 Jan 2003","30 Sep 2004","1 Apr 2005","30 Jun 2004"],ans:"B"},{q:"Rendering financial services without a licence is:",opts:["Civil infringement","Criminal offence","Permissible under supervision","Administrative oversight"],ans:"B"}]},
+  {num:2,title:"Fit and Proper Requirements",body:"Board Notice 194 of 2017 sets out 5 ongoing pillars. The Date of First Appointment (DOFA) determines the qualification pathway. Representatives without full qualifications must work under supervision.",points:["Pillar 1: Honesty and Integrity","Pillar 2: Competence (NQF qualifications, RE exams, experience)","Pillar 3: Operational Ability","Pillar 4: Financial Soundness (positive net asset value)","Pillar 5: Continuous Professional Development (CPD)"],questions:[{q:"Fit and proper requirements must be met:",opts:["Once at licensing","Annually","On an ongoing basis","Every 3 years"],ans:"C"},{q:"'DOFA' stands for:",opts:["Date of Final Approval","Date of First Appointment","Determination of Fitness Assessment","Date of FSCA Authorisation"],ans:"B"}]},
+  {num:3,title:"Licensing of FSPs",body:"Section 7 of the FAIS Act requires a licence from the FSCA. FSP licences are issued per product category: Category I (advisers/brokers), II (discretionary), IIA (hedge funds), III (administrative), IV (assistance business).",points:["FSCA has 90 days to decide on a complete application","Material changes must be notified within 15 days","Licence must be displayed at business premises","Appeals against refusal: Financial Services Tribunal"],questions:[{q:"The FSCA has how many days to decide on a complete licence application?",opts:["30","60","90","120"],ans:"C"},{q:"Material changes to licence information must be notified within:",opts:["7 days","15 days","30 days","60 days"],ans:"B"}]},
+  {num:4,title:"Role and Responsibilities of Key Individuals",body:"A KI manages or oversees financial services. They must be approved by the FSCA, meet fit and proper requirements independently, and ensure the FSP operates within its licence scope.",points:["Ensure FSP operates within licence scope","Oversee fitness and propriety of representatives","Ensure supervision arrangements are documented","Notify FSCA within 15 days of KI departure","Maintain internal controls and CPD records"],questions:[{q:"A KI must be approved by:",opts:["JSE","Prudential Authority","FSCA","FIC"],ans:"C"},{q:"When a KI leaves the FSP, the FSCA must be notified within:",opts:["7 days","10 days","15 days","30 days"],ans:"C"}]},
+  {num:5,title:"Managing Representatives and Supervision",body:"Representatives must be listed on the FSCA register, may only work in approved product categories, and those without full qualifications must work under documented supervision.",points:["Representative register updated within 15 days of appointment or termination","Supervision must be documented in writing","Juristic representatives must have their own KI","FSP is responsible for representative conduct on an ongoing basis"],questions:[{q:"The representative register must be updated within:",opts:["7 days","15 days","30 days","60 days"],ans:"B"},{q:"A juristic representative must:",opts:["Have no KI","Have its own KI","Register directly as an FSP","Only do administrative services"],ans:"B"}]},
+  {num:6,title:"The General Code of Conduct",body:"The Code requires FSPs to act honestly, fairly, with due skill, care and diligence in the client's interest. It mandates KYC (needs analysis), disclosure of FSP details and conflicts of interest, a written ROA, and a written COI policy.",points:["Disclose FSP name, licence number, independence status, conflicts of interest","Conduct needs analysis before giving advice","Provide written Record of Advice (ROA)","Maintain written Conflict of Interest (COI) policy"],questions:[{q:"Before rendering a financial service, the FSP must disclose:",opts:["Client's credit rating","Licence number and any conflict of interest","Competitors' pricing","Internal profit margins"],ans:"B"},{q:"A needs analysis is conducted to:",opts:["Assess FSP risk profile","Ensure advice is suitable for the specific client","Determine commission rates","Comply with FICA"],ans:"B"}]},
+  {num:7,title:"The Financial Intelligence Centre Act (FICA)",body:"FICA (Act 38 of 2001) designated FSPs as accountable institutions (Schedule 1). FSPs must conduct Customer Due Diligence (CDD), report cash transactions ≥R49 999 within 2 business days, report Suspicious Transactions (STR) regardless of amount, and maintain an RMCP.",points:["CDD records kept for minimum 5 years","Cash threshold: R49 999 – report within 2 business days to FIC","STR submitted regardless of amount when money laundering suspected","Enhanced CDD for Politically Exposed Persons (PEPs)","Must appoint a FICA Compliance Officer"],questions:[{q:"The cash threshold for mandatory reporting to FIC is:",opts:["R25 000","R75 000","R49 999","R100 000"],ans:"C"},{q:"A cash threshold report must be submitted within:",opts:["24 hours","2 business days","5 business days","10 days"],ans:"B"}]},
+  {num:8,title:"Treating Customers Fairly (TCF) and Twin Peaks",body:"The FSR Act 9 of 2017 introduced Twin Peaks: Prudential Authority (PA) under SARB ensures financial soundness; FSCA ensures market conduct. TCF has 6 outcomes covering firm culture, product design, clear information, suitable advice, product performance, and no post-sale barriers.",points:["TCF Outcome 1: Fair treatment culture","TCF Outcome 2: Products designed for identified customer groups","TCF Outcome 3: Clear information before/during/after sale","TCF Outcome 4: Suitable advice","TCF Outcome 5: Products perform as expected","TCF Outcome 6: No unreasonable post-sale barriers"],questions:[{q:"How many TCF outcomes are there?",opts:["4","5","6","8"],ans:"C"},{q:"TCF Outcome 4 relates to:",opts:["Product design","Suitable advice taking client circumstances into account","Post-sale barriers","Firm culture"],ans:"B"}]},
+  {num:9,title:"Complaints, Ombud and Dispute Resolution",body:"FSPs must acknowledge complaints within 5 business days and resolve within 6 weeks. The FAIS Ombud (Section 20 FAIS Act) handles unresolved complaints. Maximum award: R800 000. Complaints must be lodged within 3 years.",points:["Acknowledge: 5 business days","Resolve: 6 weeks","FAIS Ombud max award: R800 000","Ombud determination is binding (subject to appeal)","3-year prescription period for Ombud complaints"],questions:[{q:"Maximum compensation the FAIS Ombud may award:",opts:["R500 000","R750 000","R800 000","R1 000 000"],ans:"C"},{q:"Complaints lodged with the FAIS Ombud must be within:",opts:["1 year","2 years","3 years","5 years"],ans:"C"}]},
+  {num:10,title:"Record Keeping and Reporting Requirements",body:"Section 18 FAIS Act requires records to be kept for 5 years (ROA, client info, FICA CDD). Most FSCA notifications are required within 15 days. Client funds must be deposited same day. Annual compliance report submitted to FSCA.",points:["ROA retention: 5 years from date of advice","KI/representative changes: notify FSCA within 15 days","Cash threshold reports (FICA): 2 business days to FIC","Client funds received: deposit same day or ASAP","Annual compliance report confirming FAIS Act compliance"],questions:[{q:"Records of advice must be kept for:",opts:["3 years","5 years","7 years","10 years"],ans:"B"},{q:"Client funds must be deposited:",opts:["Within 5 business days","Within 48 hours","Same day or as soon as reasonably practicable","Within 7 days"],ans:"C"}]},
+  {num:11,title:"Compliance Function and Compliance Officers",body:"Every FSP must have a compliance function. The CO must be approved by the FSCA, may be internal or external, must have unrestricted access to all records, and submits the annual compliance report. Sole proprietors may perform this function themselves.",points:["CO must be approved by the FSCA","Internal CO = employee; External CO = independent service provider","Unrestricted access to all compliance-relevant records","Submits annual compliance report to FSCA","Maintains compliance monitoring programme"],questions:[{q:"A sole proprietor FSP must:",opts:["Always appoint an external CO","Perform the compliance function themselves or appoint an approved CO","Have no compliance function","Use the FSCA as their CO"],ans:"B"},{q:"The CO must have access to records:",opts:["Subject to KI approval","Unrestricted access to all compliance-relevant records","Only financial records","Only complaint files"],ans:"B"}]},
+  {num:12,title:"Debarment of Representatives",body:"Debarment prohibits a representative from rendering financial services. FSP debarment: Section 14; FSCA debarment: Section 8. Written notice and right to make representations must be given. FSCA notified within 15 days. Debarred person added to FSCA debarment register.",points:["Section 14 = FSP-initiated; Section 8 = FSCA-initiated","Written notice required with reasons and right to representations","FSCA notified within 15 days","Debarred person may not render services at any FSP","Re-instatement possible if grounds no longer exist"],questions:[{q:"FSP-initiated debarment is governed by Section:",opts:["7","8","14","20"],ans:"C"},{q:"Debarment must be reported to FSCA within:",opts:["7 days","10 days","15 days","30 days"],ans:"C"}]}
+];
+
+// ── RE5 Topics ───────────────────────────────────────────────────────────────
+const re5Topics=[
+  {num:1,title:"The FAIS Act as a Regulatory Framework (RE5)",body:"The FAIS Act 37 of 2002 regulates financial advice and intermediary services. Representatives must understand the Act's purpose, key definitions, and how it integrates with other legislation. The FSCA administers the Act.",points:["FAIS Act purpose: protect consumers, regulate financial services","Key definitions: advice, intermediary service, financial product, representative","FSCA replaced FSB under the Financial Sector Regulation Act 9 of 2017","Representatives render services on behalf of licensed FSPs"],questions:[{q:"The FAIS Act came into full effect on:",opts:["1 Jan 2003","30 Sep 2004","1 Apr 2005","30 Jun 2004"],ans:"B"},{q:"FSCA stands for:",opts:["Financial Services and Conduct Authority","Financial Sector Conduct Authority","Financial Services Commission of Africa","Formal Securities Control Agency"],ans:"B"}]},
+  {num:2,title:"Fit and Proper Requirements for Representatives",body:"Representatives must meet ongoing fit and proper requirements under Board Notice 194 of 2017: honesty and integrity, competence (NQF qualifications + RE5), operational ability, financial soundness, and CPD. Those without full qualifications must work under supervision.",points:["5 pillars: Honesty/Integrity, Competence, Operational Ability, Financial Soundness, CPD","DOFA determines qualification pathway","Representatives without qualifications must work under supervision","CPD must be completed on an ongoing basis"],questions:[{q:"A representative who does not yet hold the required qualification must:",opts:["Be immediately debarred","Work under supervision until requirements are met","Apply to FSCA for exemption","Only render intermediary services"],ans:"B"},{q:"Fit and proper requirements apply:",opts:["Once at licensing","Annually","On an ongoing basis","Every 3 years"],ans:"C"}]},
+  {num:3,title:"Operating as a Representative",body:"A representative renders financial services on behalf of a licensed FSP, within the product categories approved on the FSP's licence. The FSP and KI are responsible for the representative's conduct. Representatives may not render services in categories outside their approval.",points:["May only render services in approved product categories","FSP and KI are responsible for representative conduct","Must be listed on FSCA representative register","Juristic representatives must have their own KI"],questions:[{q:"A representative may render services:",opts:["In any category if supervised","Only in categories approved on the FSP's licence","In all categories after 2 years","As directed by the client"],ans:"B"},{q:"The FSCA representative register must be updated within how many days of appointment?",opts:["7 days","15 days","30 days","60 days"],ans:"B"}]},
+  {num:4,title:"The General Code of Conduct (RE5)",body:"Representatives must act honestly, fairly, and with due skill, care and diligence in clients' interests. They must conduct a needs analysis, disclose their details and conflicts of interest, provide a written ROA, and have a COI policy.",points:["Act in client's best interest at all times","Conduct KYC/needs analysis before giving advice","Provide written Record of Advice (ROA)","Disclose FSP details, licence number, independence, conflicts of interest","Maintain written COI policy"],questions:[{q:"The General Code of Conduct requires the representative to:",opts:["Maximise commission","Act honestly and fairly in the client's interest","Follow product supplier instructions","Ensure all clients sign indemnity forms"],ans:"B"},{q:"A ROA must include:",opts:["Only the product name","Basis of advice, products recommended, client and product information","Client tax number","Competitor comparison"],ans:"B"}]},
+  {num:5,title:"Disclosure Obligations",body:"Representatives must disclose: FSP name and licence number, independence status, conflicts of interest, pending legal proceedings, fees and commissions, and relevant performance data — before or at the time of rendering a financial service.",points:["Disclose FSP name, licence number, contact details","Disclose independence/tied agent status","Disclose all conflicts of interest","Disclose fees, commissions, and remuneration","Disclosure must occur before or at time of service"],questions:[{q:"The FSP's licence number must be disclosed to clients because:",opts:["SARS requires it","The Code of Conduct requires it as part of disclosure","The JSE monitors it","FICA requires it"],ans:"B"},{q:"When must disclosure to a client occur?",opts:["30 days after advice","Only when the client requests it","Before or at the time of rendering the financial service","Within 7 days of advice"],ans:"C"}]},
+  {num:6,title:"Financial Products and Financial Advice",body:"Representatives must understand what constitutes a 'financial product' and 'financial advice' under FAIS. Advice is a specific recommendation to a client about buying, varying, maintaining, or realising a financial product. General information is not advice.",points:["Financial products: long/short-term insurance, CIS, retirement, forex, deposits, health benefits","Advice = specific recommendation to a named client","Intermediary service = administrative acts between client and product supplier","Suitability: advice must be appropriate to the client's specific circumstances"],questions:[{q:"Which of the following is a financial product under FAIS?",opts:["Car hire purchase agreement","Long-term insurance policy","Store credit account","Personal family loan"],ans:"B"},{q:"'Advice' under FAIS requires:",opts:["A general market overview","A specific recommendation to a client about a financial product","Processing an existing policy","TV commentary about investments"],ans:"B"}]},
+  {num:7,title:"The FIC Act (FICA) for Representatives",body:"Representatives (as part of FSPs which are accountable institutions) must comply with FICA. They must conduct Customer Due Diligence (CDD), report cash transactions ≥R49 999 within 2 business days, report suspicious transactions to the FIC, and maintain CDD records for 5 years.",points:["CDD: verify identity before establishing business relationship","Enhanced CDD for Politically Exposed Persons (PEPs)","Cash threshold: R49 999 — report within 2 business days","STR: report regardless of amount when money laundering suspected","CDD records: minimum 5 years"],questions:[{q:"FICA requires representatives to verify client identity:",opts:["Only after 3 transactions","Before establishing a business relationship","Only for transactions above R49 999","Only for PEPs"],ans:"B"},{q:"An STR (Suspicious Transaction Report) is submitted:",opts:["Only for amounts above R49 999","Regardless of amount when money laundering is suspected","Only to SARS","Within 30 days"],ans:"B"}]},
+  {num:8,title:"Complaints and the FAIS Ombud",body:"Representatives must understand the complaints process. FSPs must acknowledge complaints within 5 business days and resolve within 6 weeks. Unresolved complaints may be escalated to the FAIS Ombud (Section 20 FAIS Act). Max award: R800 000. 3-year prescription period.",points:["Internal process: acknowledge in 5 business days","Internal resolution: 6 weeks","FAIS Ombud: Section 20 FAIS Act — independent statutory body","Maximum Ombud award: R800 000","3-year prescription period from event date","Ombud determination binding on FSP (subject to appeal)"],questions:[{q:"An FSP must acknowledge a complaint within:",opts:["2 business days","5 business days","10 business days","15 days"],ans:"B"},{q:"The FAIS Ombud may award maximum compensation of:",opts:["R500 000","R750 000","R800 000","R1 000 000"],ans:"C"}]}
+];
+
+// ── Mock exam questions ───────────────────────────────────────────────────────
+const re1Qs=[
+  {q:"The FAIS Act No. 37 of 2002 came into full effect on:",opts:["1 January 2003","30 September 2004","1 April 2005","30 June 2004"],ans:1},
+  {q:"Rendering financial services without a licence is:",opts:["A civil infringement only","A criminal offence","Permissible under supervision","An administrative oversight"],ans:1},
+  {q:"The FSCA replaced which body?",opts:["South African Reserve Bank","Financial Services Board","National Credit Regulator","Registrar of Banks"],ans:1},
+  {q:"A Key Individual must be approved by:",opts:["The JSE","The Prudential Authority","The FSCA","The FIC"],ans:2},
+  {q:"Fit and proper requirements are applicable:",opts:["Once at licensing only","Annually only","On an ongoing basis","Every 3 years"],ans:2},
+  {q:"'DOFA' stands for:",opts:["Date of Final Approval","Date of First Appointment","Determination of Fitness Assessment","Date of FSCA Authorisation"],ans:1},
+  {q:"The cash threshold for mandatory FICA reporting to the FIC is:",opts:["R25 000","R75 000","R49 999","R100 000"],ans:2},
+  {q:"A cash threshold report must be submitted within:",opts:["24 hours","2 business days","5 business days","10 days"],ans:1},
+  {q:"TCF stands for:",opts:["Training Compliance Framework","Treating Customers Fairly","Tax Compliance File","Technical Competence Framework"],ans:1},
+  {q:"How many TCF outcomes are there?",opts:["4","5","6","8"],ans:2},
+  {q:"TCF Outcome 4 relates to:",opts:["Product design","Suitable advice considering client circumstances","Post-sale barriers","Firm culture"],ans:1},
+  {q:"The FAIS Ombud may aw
